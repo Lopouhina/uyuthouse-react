@@ -1,16 +1,217 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# УютХаус — интернет-магазин товаров для дома
 
-Currently, two official plugins are available:
+## О проекте
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+УютХаус — адаптивный интернет-магазин товаров для дома,
+разработанный в рамках пятой контрольной работы.
 
-## React Compiler
+Проект представляет собой переработанную версию предыдущего
+сайта с переходом на React, компонентную архитектуру
+и расширенный функционал.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Ссылки
 
-## Expanding the ESLint configuration
+- [Сайт](https://lopouhina.github.io/uyuthouse-react/)
+- [Репозиторий](https://github.com/Lopouhina/uyuthouse-react)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Используемые технологии
+
+- React
+- React Router DOM
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- Vite
+- Context API
+- LocalStorage
+- ESLint
+- Git и GitHub
+- GitHub Actions
+- GitHub Pages
+
+## Основной функционал
+
+- Каталог товаров.
+- Фильтрация по категориям и стоимости.
+- Сортировка товаров.
+- Поиск по товарам и разделам сайта.
+- Страницы отдельных товаров.
+- Добавление товаров в избранное.
+- Корзина с изменением количества товаров.
+- Оформление заказа в модальном окне.
+- Добавление отзывов и оценок.
+- Светлая и тёмная темы.
+- Форма обратной связи.
+- Адаптивная навигация.
+- Хлебные крошки.
+- Кнопка возврата в начало страницы.
+
+## Новые функциональные возможности
+
+### 1. Расширенный личный кабинет
+
+Пользователь может редактировать персональные данные,
+загружать фотографию профиля, указывать контактные данные,
+дату рождения и адрес доставки.
+
+### 2. История покупок
+
+Реализована отдельная страница истории заказов.
+Пользователь может просматривать состав, стоимость,
+дату оформления заказа и повторять предыдущие покупки.
+
+### 3. Система промокодов
+
+Реализована проверка промокодов и автоматический
+перерасчёт итоговой стоимости заказа.
+
+Доступные промокоды:
+
+| Промокод | Скидка |
+|----------|--------|
+| COZY10 | 10% |
+| HOME15 | 15% |
+| WELCOME20 | 20% |
+
+### 4. Недавно просмотренные товары
+
+Приложение сохраняет шесть последних просмотренных
+товаров и отображает их на главной странице.
+Предусмотрена возможность очистки истории просмотров.
+
+## Использование React
+
+В проекте применяются:
+
+- Функциональные компоненты.
+- JSX-разметка.
+- Props для передачи данных.
+- useState для управления состоянием.
+- useEffect для выполнения побочных эффектов.
+- useRef для хранения ссылок на элементы.
+- useContext для доступа к общему состоянию.
+- Пользовательские хуки.
+- Условный рендеринг.
+- Обработка событий.
+- Динамическое формирование списков.
+- Клиентская маршрутизация.
+
+## Структура проекта
+
+```text
+uyuthouse-react/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+├── public/
+│   └── images/
+├── src/
+│   ├── components/
+│   ├── context/
+│   ├── data/
+│   ├── pages/
+│   ├── styles/
+│   ├── App.jsx
+│   ├── App.css
+│   └── main.jsx
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
+
+## Хранение данных
+
+Для сохранения пользовательских данных используется
+LocalStorage.
+
+После перезагрузки страницы сохраняются:
+
+- Избранные товары.
+- Содержимое корзины.
+- Выбранная тема оформления.
+- Данные личного кабинета.
+- История покупок.
+- Отзывы.
+- Промокод.
+- Недавно просмотренные товары.
+
+Проект является клиентским учебным приложением.
+Серверная авторизация, реальная оплата и отправка
+данных на сервер не предусмотрены.
+
+## Адаптивность и доступность
+
+Интерфейс предусматривает отображение на компьютерах,
+планшетах и мобильных устройствах.
+
+Для обеспечения доступности используются:
+
+- Семантическая разметка.
+- ARIA-атрибуты.
+- Альтернативные описания изображений.
+- Управление с клавиатуры.
+- Видимые состояния фокуса.
+- Поддержка prefers-reduced-motion.
+
+## Локальный запуск
+
+Клонирование репозитория:
+
+```bash
+git clone https://github.com/Lopouhina/uyuthouse-react.git
+cd uyuthouse-react
+```
+
+Установка зависимостей:
+
+```bash
+npm install
+```
+
+Запуск сервера разработки:
+
+```bash
+npm run dev
+```
+
+Проверка кода:
+
+```bash
+npm run lint
+```
+
+Сборка проекта:
+
+```bash
+npm run build
+```
+
+Просмотр готовой сборки:
+
+```bash
+npm run preview
+```
+
+## Публикация
+
+Публикация осуществляется через GitHub Pages
+с использованием GitHub Actions.
+
+При отправке изменений в ветку main автоматически
+устанавливаются зависимости, выполняется сборка
+React-приложения и публикуется готовый сайт.
+
+## Результаты тестирования
+
+- Успешная production-сборка.
+- Успешная публикация на GitHub Pages.
+- Lighthouse Accessibility — 100 баллов.
+
+## Автор
+
+Полухина Елизавета Константиновна
+
+Группа: ЭФБО-02-25
