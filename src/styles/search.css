@@ -1,0 +1,112 @@
+
+/* Страница результатов поиска */
+
+.react-search-page {
+  min-width: 0;
+}
+
+.react-search-page .react-shopping-heading p {
+  overflow-wrap: anywhere;
+}
+
+.react-search-section {
+  margin-bottom: 48px;
+}
+
+.react-search-section:last-child {
+  margin-bottom: 0;
+}
+
+.react-search-section .react-shopping-subtitle {
+  margin-bottom: 24px;
+}
+
+/* Найденные разделы сайта */
+
+.react-search-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.react-search-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--shop-border);
+  border-radius: 20px;
+  background: var(--shop-bg);
+  color: var(--shop-text);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.react-search-link:hover {
+  transform: translateY(-3px);
+  border-color: var(--shop-accent);
+  background: var(--shop-hover);
+  text-decoration: none;
+}
+
+.react-search-link h3 {
+  margin: 0 0 10px;
+  color: var(--shop-text);
+  font-size: 21px;
+}
+
+.react-search-link p {
+  margin: 0;
+  color: var(--shop-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.react-search-link svg {
+  flex-shrink: 0;
+  color: var(--shop-accent);
+}
+
+.react-search-link:focus-visible {
+  outline: 2px solid var(--shop-accent);
+  outline-offset: 4px;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 700px) {
+  .react-search-links {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .react-search-link {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .react-search-link h3 {
+    font-size: 18px;
+  }
+
+  .react-search-section {
+    margin-bottom: 32px;
+  }
+}
+
+/* Доступность */
+
+@media (prefers-reduced-motion: reduce) {
+  .react-search-link {
+    transition: none;
+  }
+
+  .react-search-link:hover {
+    transform: none;
+  }
+}

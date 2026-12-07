@@ -1,0 +1,694 @@
+/* Общие цвета */
+
+.react-shopping-page {
+  --shop-bg: #fffaf5;
+  --shop-text: #392b23;
+  --shop-muted: #716359;
+  --shop-border: #ded8cf;
+  --shop-accent: #654735;
+  --shop-hover: #ede5db;
+  --shop-success: #397343;
+  --shop-error: #a52c2c;
+
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-bottom: 60px;
+  color: var(--shop-text);
+}
+
+[data-theme="dark"] .react-shopping-page {
+  --shop-bg: #302720;
+  --shop-text: #f9f6ef;
+  --shop-muted: #d3c3b5;
+  --shop-border: #625247;
+  --shop-accent: #d7b99b;
+  --shop-hover: #493a30;
+  --shop-success: #9bd6a4;
+  --shop-error: #ffaaaa;
+}
+
+/* Хлебные крошки */
+
+.react-shopping-page .breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 24px 0;
+  padding: 0;
+  color: var(--shop-muted);
+  font-size: 14px;
+}
+
+.react-shopping-page .breadcrumbs a {
+  color: var(--shop-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Заголовки */
+
+.react-shopping-heading {
+  margin-bottom: 36px;
+}
+
+.react-shopping-heading h1 {
+  margin: 12px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 5vw, 56px);
+  color: var(--shop-text);
+}
+
+.react-shopping-heading p {
+  margin: 0;
+  color: var(--shop-muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.react-shopping-subtitle {
+  margin: 0 0 12px;
+  font-size: 26px;
+}
+
+.react-shopping-count {
+  margin: 0 0 24px;
+  color: var(--shop-muted);
+}
+
+/* Пустая корзина и избранное */
+
+.react-shopping-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 350px;
+  padding: 32px 20px;
+  border: 1px solid var(--shop-border);
+  border-radius: 24px;
+  background: var(--shop-bg);
+  text-align: center;
+}
+
+.react-shopping-empty svg {
+  color: var(--shop-accent);
+}
+
+.react-shopping-empty h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.react-shopping-empty p {
+  max-width: 460px;
+  margin: 0;
+  color: var(--shop-muted);
+  line-height: 1.7;
+}
+
+/* Основная сетка корзины */
+
+.react-cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  align-items: start;
+  gap: 28px;
+}
+
+.react-cart-products {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  min-width: 0;
+}
+
+.react-cart-products > .button {
+  align-self: flex-start;
+}
+
+.react-cart-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.react-cart-toolbar h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* Текстовые кнопки */
+
+.react-shopping-text-button {
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  color: var(--shop-accent);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.react-shopping-text-button:hover {
+  opacity: 0.8;
+}
+
+/* Карточка товара в корзине */
+
+.react-cart-item {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--shop-border);
+  border-radius: 20px;
+  background: var(--shop-bg);
+}
+
+.react-cart-item__image {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.react-cart-item__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.react-cart-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.react-cart-item__info h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.react-cart-item__info h3 a {
+  color: var(--shop-text);
+  text-decoration: none;
+}
+
+.react-cart-item__info h3 a:hover {
+  text-decoration: underline;
+}
+
+.react-cart-item__info p {
+  margin: 0;
+  color: var(--shop-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.react-cart-item__unit-price {
+  color: var(--shop-muted);
+  font-size: 14px;
+}
+
+.react-cart-item__total {
+  color: var(--shop-text);
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.react-cart-item__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Счётчик количества */
+
+.react-cart-item .react-product-card__quantity {
+  --card-accent: var(--shop-accent);
+  --card-text: var(--shop-text);
+  --card-hover: var(--shop-hover);
+}
+
+/* Итог заказа */
+
+.react-cart-summary {
+  position: sticky;
+  top: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--shop-border);
+  border-radius: 24px;
+  background: var(--shop-bg);
+}
+
+.react-cart-summary h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.react-cart-summary__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.react-cart-summary__row span:first-child {
+  color: var(--shop-muted);
+}
+
+.react-cart-summary__row span:last-child {
+  white-space: nowrap;
+}
+
+.react-cart-summary__row.react-cart-discount span {
+  color: var(--shop-success);
+}
+
+.react-cart-summary__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--shop-border);
+  font-size: 24px;
+}
+
+.react-cart-summary__total strong {
+  white-space: nowrap;
+}
+
+.react-checkout-button {
+  width: 100%;
+  min-height: 48px;
+}
+
+.react-cart-summary__note {
+  margin: 0;
+  color: var(--shop-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Промокоды */
+
+.react-promo {
+  padding-block: 18px;
+  border-top: 1px solid var(--shop-border);
+  border-bottom: 1px solid var(--shop-border);
+}
+
+.react-promo h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.react-promo form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.react-promo label {
+  color: var(--shop-muted);
+  font-size: 13px;
+}
+
+.react-promo__field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.react-promo__field input {
+  flex: 1;
+  width: 100%;
+  min-width: 100px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--shop-border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--shop-text);
+  font: inherit;
+  text-transform: uppercase;
+}
+
+.react-promo__field input::placeholder {
+  color: var(--shop-muted);
+  text-transform: none;
+}
+
+.react-promo__field .button {
+  padding-inline: 16px;
+  font-size: 13px;
+}
+
+.react-promo-error {
+  margin: 0;
+  color: var(--shop-error);
+  font-size: 13px;
+}
+
+.react-promo-applied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--shop-success);
+  border-radius: 12px;
+}
+
+.react-promo-applied strong {
+  color: var(--shop-success);
+  font-size: 16px;
+}
+
+.react-promo-applied p {
+  margin: 5px 0 0;
+  color: var(--shop-success);
+  font-size: 13px;
+}
+
+/* Оформление заказа */
+
+.react-checkout {
+  margin-top: 36px;
+  padding: 30px;
+  border: 1px solid var(--shop-border);
+  border-radius: 24px;
+  background: var(--shop-bg);
+  scroll-margin-top: 170px;
+}
+
+.react-checkout__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.react-checkout__heading h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.react-checkout__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.react-checkout__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--shop-text);
+  font-size: 15px;
+}
+
+.react-checkout__form input,
+.react-checkout__form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--shop-border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--shop-text);
+  font: inherit;
+}
+
+.react-checkout__form textarea {
+  resize: vertical;
+}
+
+.react-checkout__form textarea::placeholder {
+  color: var(--shop-muted);
+}
+
+.react-checkout__wide {
+  grid-column: 1 / -1;
+}
+
+.react-checkout__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.react-checkout__bottom strong {
+  font-size: 24px;
+}
+
+/* Доступность */
+
+.react-shopping-page button:focus-visible,
+.react-shopping-page a:focus-visible,
+.react-shopping-page input:focus-visible,
+.react-shopping-page textarea:focus-visible {
+  outline: 2px solid var(--shop-accent);
+  outline-offset: 3px;
+}
+
+/* Планшеты */
+
+@media (max-width: 1050px) {
+  .react-cart-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+  }
+
+  .react-cart-item {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .react-cart-item__total {
+    grid-column: 2;
+  }
+
+  .react-cart-summary {
+    padding: 20px;
+  }
+}
+
+/* Мобильная версия */
+
+@media (max-width: 899px) {
+  .react-cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .react-cart-summary {
+    position: static;
+  }
+
+  .react-checkout {
+    scroll-margin-top: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .react-shopping-page {
+    width: calc(100% - 24px);
+    padding-bottom: 32px;
+  }
+
+  .react-shopping-heading {
+    margin-bottom: 24px;
+  }
+
+  .react-shopping-heading p {
+    font-size: 16px;
+  }
+
+  .react-cart-item {
+    grid-template-columns: 90px minmax(0, 1fr);
+    padding: 14px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+
+  .react-cart-item__info h3 {
+    font-size: 17px;
+  }
+
+  .react-cart-item__info p {
+    display: none;
+  }
+
+  .react-cart-item__total {
+    font-size: 18px;
+  }
+
+  .react-cart-summary,
+  .react-checkout {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .react-checkout__form {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .react-checkout__bottom .button {
+    width: 100%;
+  }
+
+  .react-shopping-empty {
+    min-height: 280px;
+  }
+}
+.react-checkout {
+  scroll-margin-top: 190px;
+}
+
+
+/* Модальное окно оформления заказа */
+
+.react-checkout-modal {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(760px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 32px;
+  overflow-y: auto;
+  border: 1px solid var(--shop-border);
+  border-radius: 24px;
+  background: var(--shop-bg);
+  color: var(--shop-text);
+  box-shadow: 0 20px 70px rgb(0 0 0 / 25%);
+  scroll-margin-top: 0;
+}
+
+/* Затемнение фона */
+
+.react-checkout-modal::backdrop {
+  background: rgb(0 0 0 / 55%);
+  backdrop-filter: blur(4px);
+}
+
+/* Блокировка прокрутки страницы */
+
+body:has(.react-checkout-modal[open]) {
+  overflow: hidden;
+}
+
+/* Кнопка закрытия */
+
+.react-checkout-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--shop-hover);
+  color: var(--shop-text);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.react-checkout-close:hover {
+  background: var(--shop-border);
+}
+
+.react-checkout-close svg {
+  display: block;
+}
+
+.react-checkout-close:focus-visible {
+  outline: 2px solid var(--shop-accent);
+  outline-offset: 3px;
+}
+
+/* Цвет полей */
+
+.react-checkout-modal input::placeholder,
+.react-checkout-modal textarea::placeholder {
+  color: var(--shop-muted);
+  opacity: 1;
+}
+
+[data-theme="dark"] .react-checkout-modal {
+  color-scheme: dark;
+}
+
+/* Анимация появления */
+
+.react-checkout-modal[open] {
+  animation: checkout-appear 0.25s ease;
+}
+
+@keyframes checkout-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Мобильная версия */
+
+@media (max-width: 600px) {
+  .react-checkout-modal {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .react-checkout__heading h2 {
+    font-size: 22px;
+  }
+
+  .react-checkout-modal .react-checkout__form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Отключение анимации */
+
+@media (prefers-reduced-motion: reduce) {
+  .react-checkout-modal[open] {
+    animation: none;
+  }
+
+  .react-checkout-close {
+    transition: none;
+  }
+}

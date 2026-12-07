@@ -1,0 +1,200 @@
+
+/* Цвета каталога */
+
+.catalog-layout {
+  --catalog-text: #392b23;
+  --catalog-muted: #716359;
+  --catalog-bg: #fffaf5;
+  --catalog-border: #ded8cf;
+  --catalog-accent: #654735;
+  --catalog-error: #a52c2c;
+}
+
+[data-theme="dark"] .catalog-layout {
+  --catalog-text: #f9f6ef;
+  --catalog-muted: #d3c3b5;
+  --catalog-bg: #302720;
+  --catalog-border: #625247;
+  --catalog-accent: #d7b99b;
+  --catalog-error: #ffaaaa;
+}
+
+/* Сетка каталога */
+
+.catalog-products {
+  min-width: 0;
+}
+
+.catalog-products .react-products-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Панель сортировки */
+
+.react-catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.react-catalog-count {
+  margin: 0;
+  color: var(--catalog-muted);
+  font-size: 15px;
+}
+
+.react-catalog-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.react-catalog-sort label {
+  color: var(--catalog-text);
+  font-size: 14px;
+}
+
+.react-catalog-sort select {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--catalog-border);
+  border-radius: 12px;
+  background: var(--catalog-bg);
+  color: var(--catalog-text);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.react-catalog-sort select:focus-visible {
+  outline: 2px solid var(--catalog-accent);
+  outline-offset: 3px;
+}
+
+/* Кнопки фильтров */
+
+.catalog-filters__form > .button {
+  width: 100%;
+}
+
+.catalog-filters__form > .button + .button {
+  margin-top: 8px;
+}
+
+/* Ошибка при вводе цены */
+
+.react-catalog-error {
+  margin: 0;
+  color: var(--catalog-error);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Пустой каталог */
+
+.react-catalog-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 320px;
+  padding: 30px 20px;
+  border: 1px solid var(--catalog-border);
+  border-radius: 20px;
+  background: var(--catalog-bg);
+  color: var(--catalog-text);
+  text-align: center;
+}
+
+.react-catalog-empty svg {
+  color: var(--catalog-accent);
+}
+
+.react-catalog-empty h3 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.react-catalog-empty p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--catalog-muted);
+  line-height: 1.6;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 899px) {
+  .catalog-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .catalog-layout .catalog-products {
+    order: 0;
+    width: 100%;
+  }
+
+  .catalog-layout .catalog-filters {
+    position: static;
+    order: 1;
+    width: 100%;
+  }
+
+  .catalog-products .react-products-grid {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 639px) {
+  .catalog-products .react-products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .react-catalog-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .react-catalog-sort {
+    justify-content: space-between;
+  }
+
+  .react-catalog-sort select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .react-catalog-empty {
+    min-height: 260px;
+  }
+}
+/* Исправление положения закреплённых фильтров */
+
+@media (min-width: 900px) {
+  .catalog-layout .catalog-filters {
+    position: sticky;
+    top: 170px;
+    align-self: start;
+    max-height: calc(100dvh - 190px);
+    overflow-y: auto;
+  }
+}
+@media (max-width: 1200px) {
+  .catalog-products .react-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .catalog-products .react-products-grid {
+    grid-template-columns: 1fr;
+  }
+}

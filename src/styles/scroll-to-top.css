@@ -1,0 +1,113 @@
+/* Кнопка возвращения наверх */
+
+.react-scroll-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #654735;
+  color: #ffffff;
+
+  box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+  cursor: pointer;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(15px);
+
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    transform 0.25s ease,
+    background-color 0.25s ease;
+}
+
+/* Появление кнопки */
+
+.react-scroll-top--visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Наведение */
+
+.react-scroll-top:hover {
+  background: #503729;
+  transform: translateY(-3px);
+}
+
+.react-scroll-top:active {
+  transform: scale(0.95);
+}
+
+.react-scroll-top svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Тёмная тема */
+
+[data-theme="dark"] .react-scroll-top {
+  background: #d7b99b;
+  color: #302720;
+}
+
+[data-theme="dark"] .react-scroll-top:hover {
+  background: #e8cdb2;
+}
+
+/* Доступность */
+
+.react-scroll-top:focus-visible {
+  outline: 2px solid #654735;
+  outline-offset: 4px;
+}
+
+[data-theme="dark"] .react-scroll-top:focus-visible {
+  outline-color: #d7b99b;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 600px) {
+  .react-scroll-top {
+    right: 14px;
+    bottom: 14px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .react-scroll-top svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Отключение анимации */
+
+@media (prefers-reduced-motion: reduce) {
+  .react-scroll-top {
+    transition: none;
+  }
+
+  .react-scroll-top:hover,
+  .react-scroll-top:active {
+    transform: none;
+  }
+}

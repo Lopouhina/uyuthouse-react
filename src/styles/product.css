@@ -1,0 +1,491 @@
+
+/* Общие цвета страницы */
+
+.react-product-page {
+  --product-bg: #fffaf5;
+  --product-text: #392b23;
+  --product-muted: #716359;
+  --product-border: #ded8cf;
+  --product-accent: #654735;
+  --product-hover: #ede5db;
+  --product-star: #9a641e;
+  --product-success: #397343;
+  --product-error: #a52c2c;
+
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-bottom: 60px;
+  color: var(--product-text);
+}
+
+[data-theme="dark"] .react-product-page {
+  --product-bg: #302720;
+  --product-text: #f9f6ef;
+  --product-muted: #d3c3b5;
+  --product-border: #625247;
+  --product-accent: #d7b99b;
+  --product-hover: #493a30;
+  --product-star: #edbd70;
+  --product-success: #9bd6a4;
+  --product-error: #ffaaaa;
+}
+
+/* Хлебные крошки */
+
+.react-product-page .breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 24px 0;
+  padding: 0;
+  color: var(--product-muted);
+  font-size: 14px;
+}
+
+.react-product-page .breadcrumbs a {
+  color: var(--product-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Основной блок товара */
+
+.react-product-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 48px;
+  padding: 30px;
+  border: 1px solid var(--product-border);
+  border-radius: 26px;
+  background: var(--product-bg);
+}
+
+/* Изображение */
+
+.react-product-detail__media {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.react-product-detail__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* Избранное */
+
+.react-product-detail__favorite {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 8px;
+  border: none;
+  border-radius: 50%;
+  background: var(--product-bg);
+  color: var(--product-text);
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 10%);
+  transition: transform 0.2s ease;
+}
+
+.react-product-detail__favorite:hover {
+  transform: scale(1.08);
+}
+
+.react-product-detail__favorite.is-favorite {
+  color: #b94d4d;
+}
+
+[data-theme="dark"]
+.react-product-detail__favorite.is-favorite {
+  color: #f18c8c;
+}
+
+/* Информация о товаре */
+
+.react-product-detail__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+  padding-block: 12px;
+}
+
+.react-product-detail__info h1 {
+  margin: 0;
+  color: var(--product-text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 3.5vw, 48px);
+  line-height: 1.15;
+}
+
+.react-product-detail__description {
+  margin: 0;
+  color: var(--product-muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.react-product-detail__price {
+  margin: 0;
+  color: var(--product-text);
+  font-size: 36px;
+  font-weight: 700;
+}
+
+/* Наличие */
+
+.react-product-detail__stock {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.react-product-detail__stock.in-stock {
+  color: var(--product-success);
+}
+
+.react-product-detail__stock.out-of-stock {
+  color: var(--product-error);
+}
+
+/* Характеристики */
+
+.react-product-detail__specs {
+  width: 100%;
+  margin: 6px 0;
+}
+
+.react-product-detail__specs div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--product-border);
+}
+
+.react-product-detail__specs dt {
+  color: var(--product-muted);
+}
+
+.react-product-detail__specs dd {
+  margin: 0;
+  color: var(--product-text);
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Корзина */
+
+.react-product-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.react-product-detail__actions .button {
+  min-height: 48px;
+}
+
+/* Средняя оценка */
+
+.react-product-detail__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--product-muted);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.react-product-detail__rating span {
+  color: var(--product-star);
+  font-size: 23px;
+}
+
+/* Раздел отзывов */
+
+.react-product-reviews {
+  margin-top: 64px;
+  scroll-margin-top: 180px;
+}
+
+.react-product-reviews__layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: start;
+  gap: 28px;
+}
+
+.react-product-reviews__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Карточка отзыва */
+
+.react-review-card {
+  padding: 24px;
+  border: 1px solid var(--product-border);
+  border-radius: 18px;
+  background: var(--product-bg);
+}
+
+.react-review-card h3 {
+  margin: 0;
+  color: var(--product-text);
+  font-size: 18px;
+}
+
+.react-review-card p {
+  margin: 12px 0 0;
+  color: var(--product-muted);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.react-review-card__header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.react-review-card__header time {
+  color: var(--product-muted);
+  font-size: 13px;
+}
+
+.react-review-stars {
+  margin-top: 10px;
+  color: var(--product-star);
+  font-size: 23px;
+  letter-spacing: 3px;
+}
+
+/* Форма отзыва */
+
+.react-review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--product-border);
+  border-radius: 20px;
+  background: var(--product-bg);
+}
+
+.react-review-form h3 {
+  margin: 0 0 8px;
+  color: var(--product-text);
+  font-size: 24px;
+}
+
+.react-review-form label,
+.react-review-form legend {
+  color: var(--product-text);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.react-review-form input:not([type="radio"]),
+.react-review-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--product-border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--product-text);
+  font: inherit;
+}
+
+.react-review-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.react-review-form input::placeholder,
+.react-review-form textarea::placeholder {
+  color: var(--product-muted);
+  opacity: 1;
+}
+
+.react-review-form small {
+  color: var(--product-muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+/* Выбор оценки */
+
+.react-rating-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.react-rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.react-rating-stars label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.react-rating-stars input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.react-rating-stars span {
+  color: var(--product-star);
+  font-size: 32px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.react-rating-stars label:hover {
+  background: var(--product-hover);
+}
+
+.react-rating-stars label:focus-within {
+  outline: 2px solid var(--product-accent);
+  outline-offset: 2px;
+}
+
+/* Похожие товары */
+
+.react-related-products {
+  margin-top: 64px;
+}
+
+/* Доступность */
+
+.react-product-page button:focus-visible,
+.react-product-page a:focus-visible,
+.react-review-form input:focus-visible,
+.react-review-form textarea:focus-visible {
+  outline: 2px solid var(--product-accent);
+  outline-offset: 3px;
+}
+
+/* Планшеты */
+
+@media (max-width: 1000px) {
+  .react-product-detail {
+    gap: 28px;
+    padding: 24px;
+  }
+
+  .react-product-detail__info {
+    gap: 14px;
+    padding-block: 0;
+  }
+
+  .react-product-detail__description {
+    font-size: 16px;
+  }
+
+  .react-product-detail__price {
+    font-size: 30px;
+  }
+}
+
+/* Мобильная версия */
+
+@media (max-width: 750px) {
+  .react-product-page {
+    width: calc(100% - 24px);
+    padding-bottom: 32px;
+  }
+
+  .react-product-detail {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .react-product-detail__media {
+    border-radius: 14px;
+  }
+
+  .react-product-detail__info h1 {
+    font-size: 32px;
+  }
+
+  .react-product-reviews__layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .react-product-reviews,
+  .react-related-products {
+    margin-top: 36px;
+  }
+
+  .react-product-reviews {
+    scroll-margin-top: 20px;
+  }
+
+  .react-review-card,
+  .react-review-form {
+    padding: 18px;
+  }
+
+  .react-product-detail__actions {
+    align-items: stretch;
+  }
+
+  .react-product-detail__actions .button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-product-detail__favorite {
+    transition: none;
+  }
+
+  .react-product-detail__favorite:hover {
+    transform: none;
+  }
+}

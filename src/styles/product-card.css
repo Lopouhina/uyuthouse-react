@@ -1,0 +1,264 @@
+
+.react-product-card {
+  --card-bg: #fffaf5;
+  --card-text: #392b23;
+  --card-muted: #716359;
+  --card-border: #e4d9ce;
+  --card-accent: #654735;
+  --card-button-text: #ffffff;
+  --card-hover: #ede2d7;
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  background: var(--card-bg);
+  color: var(--card-text);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+[data-theme="dark"] .react-product-card {
+  --card-bg: #302720;
+  --card-text: #f9f6ef;
+  --card-muted: #d3c3b5;
+  --card-border: #625247;
+  --card-accent: #d7b99b;
+  --card-button-text: #302720;
+  --card-hover: #493a30;
+}
+
+.react-product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+}
+
+/* Изображение */
+
+.react-product-card__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.react-product-card__media a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.react-product-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.react-product-card__media:hover img {
+  transform: scale(1.04);
+}
+
+/* Избранное */
+
+.react-product-card__favorite {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: none;
+  border-radius: 50%;
+  background: var(--card-bg);
+  color: var(--card-text);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.react-product-card__favorite:hover {
+  transform: scale(1.08);
+}
+
+.react-product-card__favorite.is-favorite {
+  color: #b94d4d;
+}
+
+[data-theme="dark"]
+.react-product-card__favorite.is-favorite {
+  color: #f18c8c;
+}
+
+/* Информация о товаре */
+
+.react-product-card__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: 20px;
+}
+
+.react-product-card__title {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--card-text);
+}
+
+.react-product-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.react-product-card__title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.react-product-card__description {
+  margin: 0;
+  color: var(--card-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.react-product-card__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.react-product-card__price {
+  font-size: 23px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Кнопка корзины */
+
+.react-product-card__add {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 30px;
+  background: var(--card-accent);
+  color: var(--card-button-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.react-product-card__add:hover {
+  filter: brightness(0.9);
+}
+
+.react-product-card__add:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Управление количеством */
+
+.react-product-card__quantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 120px;
+  overflow: hidden;
+  border: 1px solid var(--card-accent);
+  border-radius: 30px;
+}
+
+.react-product-card__quantity button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--card-text);
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.react-product-card__quantity button:hover {
+  background: var(--card-hover);
+}
+
+.react-product-card__quantity span {
+  min-width: 24px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Доступность */
+
+.react-product-card button:focus-visible,
+.react-product-card a:focus-visible {
+  outline: 2px solid var(--card-accent);
+  outline-offset: -3px;
+}
+
+/* Адаптивность */
+
+@media (max-width: 600px) {
+  .react-product-card {
+    border-radius: 16px;
+  }
+
+  .react-product-card__content {
+    padding: 14px;
+  }
+
+  .react-product-card__title {
+    font-size: 18px;
+  }
+
+  .react-product-card__description {
+    font-size: 14px;
+  }
+
+  .react-product-card__price {
+    font-size: 20px;
+  }
+
+  .react-product-card__add {
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-product-card,
+  .react-product-card * {
+    animation: none;
+    transition: none;
+  }
+
+  .react-product-card:hover,
+  .react-product-card__media:hover img,
+  .react-product-card__favorite:hover {
+    transform: none;
+  }
+}

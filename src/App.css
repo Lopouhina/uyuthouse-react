@@ -1,0 +1,340 @@
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: initial;
+}
+
+.react-main {
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.site-footer {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+/* Сетка товаров */
+
+.react-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+}
+
+/* Вертикальные отступы */
+
+.react-main .full-section,
+.react-main .home-selection,
+.react-main .react-recent {
+  min-height: auto;
+}
+
+.react-recent {
+  padding-block: 40px;
+}
+
+/* Всплывающие уведомления */
+
+.react-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 16px 24px;
+  border-radius: 14px;
+  background: #654735;
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1.5;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 15%);
+  animation: toast-appear 0.25s ease;
+}
+
+[data-theme="dark"] .react-toast {
+  background: #d7b99b;
+  color: #302720;
+}
+
+@keyframes toast-appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Временные страницы */
+
+.react-placeholder {
+  width: min(1200px, calc(100% - 40px));
+  margin: 40px auto;
+  padding-block: 30px;
+}
+
+.react-placeholder h1 {
+  margin-bottom: 20px;
+}
+
+/* Адаптивность */
+
+@media (max-width: 1000px) {
+  .react-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .react-products-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .react-toast {
+    right: 16px;
+    bottom: 16px;
+    padding: 14px 18px;
+  }
+
+  .react-recent {
+    padding-block: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body,
+  .react-toast {
+    animation: none;
+    transition: none;
+  }
+}
+/* Информационный блок главной страницы */
+
+.react-home-story {
+  --story-bg: #eee5d9;
+  --story-text: #392b23;
+  --story-muted: #716359;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 48px;
+  width: min(1200px, calc(100% - 40px));
+  margin: 60px auto 100px;
+  padding: 54px;
+  box-sizing: border-box;
+  border-radius: 28px;
+  background: var(--story-bg);
+  color: var(--story-text);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Изображение свечи */
+
+.react-home-story__image {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.react-home-story__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* Текстовый блок */
+
+.react-home-story__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: 0;
+}
+
+.react-home-story__content .eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.react-home-story__content h2 {
+  margin: 30px 0;
+  color: var(--story-text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4vw, 60px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.react-home-story__content p {
+  margin: 0;
+  color: var(--story-muted);
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.react-home-story__content .button {
+  width: fit-content;
+  margin-top: 0;
+}
+
+/* Тёмная тема */
+
+[data-theme="dark"] .react-home-story {
+  --story-bg: #352a22;
+  --story-text: #f9f6ef;
+  --story-muted: #d3c3b5;
+}
+
+/* Планшеты */
+
+@media (max-width: 1000px) {
+  .react-home-story {
+    gap: 28px;
+    padding: 32px;
+    margin-block: 40px 60px;
+  }
+
+  .react-home-story__content {
+    gap: 18px;
+  }
+
+  .react-home-story__content h2 {
+    margin: 12px 0;
+  }
+
+  .react-home-story__content p {
+    font-size: 17px;
+  }
+}
+
+/* Мобильная версия */
+
+@media (max-width: 700px) {
+  .react-home-story {
+    grid-template-columns: 1fr;
+    width: calc(100% - 24px);
+    gap: 24px;
+    padding: 20px;
+    margin: 32px auto 40px;
+    border-radius: 20px;
+  }
+
+  .react-home-story__image {
+    border-radius: 14px;
+  }
+
+  .react-home-story__content {
+    gap: 16px;
+  }
+
+  .react-home-story__content h2 {
+    margin: 0;
+    font-size: 36px;
+  }
+
+  .react-home-story__content p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-home-story {
+    transition: none;
+  }
+}
+
+/* Страница о проекте и обратная связь */
+
+.react-about-page,
+.react-feedback-page {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Убираем лишнюю высоту секций */
+
+.react-about-page .about-panel,
+.react-about-page .about-contacts,
+.react-feedback-page .feedback-page,
+.react-feedback-page .feedback-intro {
+  min-height: 0;
+}
+
+/* Переход к контактам */
+
+.react-about-page #contacts {
+  scroll-margin-top: 190px;
+}
+
+/* Сообщение об успешной проверке формы */
+
+.react-feedback-page #feedback-result {
+  margin: 12px 0 0;
+  padding: 14px;
+  border: 1px solid #397343;
+  border-radius: 12px;
+  background: #e8f3e8;
+  color: #285b30;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+[data-theme="dark"] .react-feedback-page #feedback-result {
+  background: #263b2b;
+  border-color: #9bd6a4;
+  color: #b6e4bd;
+}
+
+.react-feedback-page #feedback-result[hidden] {
+  display: none;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 899px) {
+  .react-about-page #contacts {
+    scroll-margin-top: 20px;
+  }
+}

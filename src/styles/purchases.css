@@ -1,0 +1,261 @@
+/* Статистика покупок */
+
+.react-purchases-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.react-purchases-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--shop-border);
+  border-radius: 20px;
+  background: var(--shop-bg);
+}
+
+.react-purchases-stats span {
+  color: var(--shop-muted);
+  font-size: 14px;
+}
+
+.react-purchases-stats strong {
+  color: var(--shop-text);
+  font-size: 30px;
+}
+
+/* Список заказов */
+
+.react-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.react-order {
+  padding: 28px;
+  border: 1px solid var(--shop-border);
+  border-radius: 24px;
+  background: var(--shop-bg);
+}
+
+.react-order__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.react-order__header h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+
+.react-order__header time {
+  color: var(--shop-muted);
+  font-size: 14px;
+}
+
+.react-order__status {
+  padding: 8px 16px;
+  border: 1px solid var(--shop-success);
+  border-radius: 30px;
+  color: var(--shop-success);
+  font-size: 13px;
+}
+
+/* Фотографии товаров */
+
+.react-order__preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.react-order__preview-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--shop-muted);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.react-order__preview-item img {
+  display: block;
+  width: 90px;
+  height: 90px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+/* Стоимость и кнопки */
+
+.react-order__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--shop-border);
+}
+
+.react-order__price {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.react-order__price span {
+  color: var(--shop-muted);
+  font-size: 14px;
+}
+
+.react-order__price strong {
+  font-size: 26px;
+}
+
+.react-order__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Подробности */
+
+.react-order__details {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--shop-border);
+}
+
+.react-order__details[hidden] {
+  display: none;
+}
+
+.react-order__details h4 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.react-order__detail-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px 120px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--shop-border);
+}
+
+.react-order__detail-row a {
+  color: var(--shop-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.react-order__detail-row span {
+  color: var(--shop-muted);
+}
+
+.react-order__detail-row strong {
+  text-align: right;
+}
+
+/* Итог заказа */
+
+.react-order__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 400px;
+  margin: 24px 0 24px auto;
+}
+
+.react-order__summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.react-order__summary > div:last-child {
+  padding-top: 16px;
+  border-top: 1px solid var(--shop-border);
+  font-size: 20px;
+}
+
+.react-order__discount {
+  color: var(--shop-success);
+}
+
+/* Доставка */
+
+.react-order__delivery {
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--shop-hover);
+}
+
+.react-order__delivery p {
+  margin: 8px 0;
+  color: var(--shop-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Адаптивность */
+
+@media (max-width: 750px) {
+  .react-purchases-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .react-purchases-stats > div {
+    padding: 18px;
+  }
+
+  .react-purchases-stats strong {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .react-order {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .react-order__header h3 {
+    font-size: 18px;
+  }
+
+  .react-order__preview-item img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .react-order__actions {
+    width: 100%;
+  }
+
+  .react-order__actions .button {
+    flex: 1;
+  }
+
+  .react-order__detail-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    font-size: 14px;
+  }
+
+  .react-order__detail-row strong {
+    grid-column: 2;
+  }
+}
